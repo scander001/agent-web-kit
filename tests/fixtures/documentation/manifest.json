@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "id": "documentation",
+  "title": "Installer le serveur d’exemple",
+  "type": "documentation",
+  "synthetic": true,
+  "license": "MIT",
+  "created": "2026-12-03",
+  "language": "fr",
+  "source_url": null,
+  "inputs": [
+    {
+      "id": "complete",
+      "file": "source.html",
+      "sha256": "8f292ca41a688955e063e5ca9a730bfb504ef6f977f67b3dd6865dbf9341ea2e",
+      "mode": "static",
+      "required_units": [
+        {"id": "title", "text": "Installer le serveur d’exemple"},
+        {"id": "introduction", "text": "Ce document fictif montre comment installer un serveur local nommé exemple_serveur."},
+        {"id": "prerequisite", "text": "Utiliser Python 3.11 ou une version ultérieure."},
+        {"id": "install-code", "text": "python -m venv .venv"},
+        {"id": "activate-code", "text": "source .venv/bin/activate"},
+        {"id": "check-code", "text": "python -m exemple_serveur --check"},
+        {"id": "troubleshooting-heading", "text": "Dépannage"},
+        {"id": "port-code", "text": "python -m exemple_serveur --port 8080"}
+      ],
+      "forbidden_units": [
+        {"id": "navigation", "text": "Documentation · API · Exemples · Support"},
+        {"id": "footer", "text": "Documentation fictive — Ne pas utiliser en production"}
+      ]
+    },
+    {
+      "id": "degraded",
+      "file": "degraded.html",
+      "sha256": "bbdf5ed41988757602e60473f81c514473fca9b76421e0877b81a746e8d36fee",
+      "parent": "complete",
+      "degradation": {
+        "stage": "extractor_input",
+        "removed_selector": "#depannage",
+        "removed_unit_ids": ["troubleshooting-heading", "port-code"],
+        "description": "La section de dépannage a été retirée de l’entrée fournie à l’extracteur.",
+        "warning": "Extraction incomplète par rapport à la référence : la section « Dépannage » est absente de l’entrée fournie à l’extracteur."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "port-question",
+      "question": "Quelle commande fictive permet de choisir le port 8080 ?",
+      "answer": "python -m exemple_serveur --port 8080"
+    }
+  ]
+}

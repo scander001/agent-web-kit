@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "javascript",
+  "title": "Carnet dynamique",
+  "type": "javascript",
+  "synthetic": true,
+  "license": "MIT",
+  "created": "2026-12-03",
+  "language": "fr",
+  "source_url": null,
+  "inputs": [
+    {
+      "id": "complete",
+      "file": "source.html",
+      "sha256": "0948d5e22cc3a475601fe9ed975ec7b1896aea369a4d10bbd65bbf50ee2f9a7e",
+      "mode": "static",
+      "required_units": [
+        {"id": "title", "text": "Carnet dynamique"},
+        {"id": "loading", "text": "Chargement du carnet…"},
+        {"id": "noscript", "text": "Activez JavaScript pour afficher le relevé complet."}
+      ],
+      "forbidden_units": [
+        {"id": "navigation", "text": "Carnets · Relevés · Contact"},
+        {"id": "footer", "text": "Station fictive — Relevés imaginaires"}
+      ],
+      "browser_reference": {
+        "required_units": [
+          {"id": "dynamic-heading", "text": "Relevé du matin"},
+          {"id": "dynamic-content", "text": "Le capteur imaginaire indique douze degrés près du ruisseau."}
+        ],
+        "absent_units": [
+          {"id": "loading", "text": "Chargement du carnet…"},
+          {"id": "noscript", "text": "Activez JavaScript pour afficher le relevé complet."}
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "temperature-question",
+      "question": "Quelle température le capteur imaginaire indique-t-il ?",
+      "answer": "Douze degrés."
+    }
+  ]
+}

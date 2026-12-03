@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "id": "article",
+  "title": "Le jardin après la pluie",
+  "type": "article",
+  "synthetic": true,
+  "license": "MIT",
+  "created": "2026-12-03",
+  "language": "fr",
+  "source_url": null,
+  "inputs": [
+    {
+      "id": "complete",
+      "file": "source.html",
+      "sha256": "6a1b2ad8a53a22d224a31b013b73b6785c77d35470fc9714b91b01090de1b97b",
+      "mode": "static",
+      "required_units": [
+        {"id": "title", "text": "Le jardin après la pluie"},
+        {"id": "introduction", "text": "Ce carnet fictif décrit un jardin imaginaire après une averse."},
+        {"id": "first-heading", "text": "Premières observations"},
+        {"id": "leaves", "text": "Les feuilles du pommier retiennent encore quelques gouttes."},
+        {"id": "list-item", "text": "Trois feuilles sont tombées près du banc."},
+        {"id": "lichen-heading", "text": "Le mur aux lichens"},
+        {"id": "lichen-text", "text": "une pellicule argentée de lichens borde les pierres"},
+        {"id": "quote", "text": "Observer lentement permet de remarquer ce que la hâte efface."}
+      ],
+      "forbidden_units": [
+        {"id": "navigation", "text": "Accueil · Catalogue · Contact"},
+        {"id": "footer", "text": "Atelier fictif — Tous droits réservés"}
+      ]
+    },
+    {
+      "id": "degraded",
+      "file": "degraded.html",
+      "sha256": "da165f2cafc0df4e5a750ea8098a7dc5c62bfb408824d439f72d766265846c91",
+      "parent": "complete",
+      "degradation": {
+        "stage": "extractor_input",
+        "removed_selector": "#mur-aux-lichens",
+        "removed_unit_ids": ["lichen-heading", "lichen-text"],
+        "description": "La section du mur aux lichens a été retirée de l’entrée fournie à l’extracteur.",
+        "warning": "Extraction incomplète par rapport à la référence : la section « Le mur aux lichens » est absente de l’entrée fournie à l’extracteur."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "lichen-question",
+      "question": "Que voit-on sur le mur exposé au nord ?",
+      "answer": "Une pellicule argentée de lichens borde les pierres."
+    }
+  ]
+}

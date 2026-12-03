@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "id": "minimal",
+  "title": "Note brève",
+  "type": "minimal",
+  "synthetic": true,
+  "license": "MIT",
+  "created": "2026-12-03",
+  "language": "fr",
+  "source_url": null,
+  "inputs": [
+    {
+      "id": "complete",
+      "file": "source.html",
+      "sha256": "5325cdc2429f38f5d62642c268bc9e33da3bc1565b6c751320697f2ad4ff73f8",
+      "mode": "static",
+      "required_units": [
+        {"id": "title", "text": "Note brève"},
+        {"id": "content", "text": "Le marché ouvre à huit heures."}
+      ],
+      "forbidden_units": [
+        {"id": "navigation", "text": "Accueil · Index"},
+        {"id": "footer", "text": "Pied de page fictif — Informations légales"}
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "opening-question",
+      "question": "À quelle heure le marché ouvre-t-il ?",
+      "answer": "À huit heures."
+    }
+  ]
+}

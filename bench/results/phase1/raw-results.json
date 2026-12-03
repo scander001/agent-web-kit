@@ -1,0 +1,693 @@
+{
+  "schema_version": "1.0",
+  "phase": "1",
+  "started_at_utc": "2026-12-03T22:38:25.419786+00:00",
+  "finished_at_utc": "2026-12-03T22:38:26.411767+00:00",
+  "command": "/home/user/.venv/bin/python bench/phase1.py --runs 3",
+  "working_directory": "/home/user",
+  "script_sha256": "da807c921890c999bfe97356f39dde45c86a3d9711d24a39b40c6369a83e11e3",
+  "model_calls": 0,
+  "docker": {
+    "usable": false,
+    "cli": null,
+    "reason": "CLI Docker introuvable dans l'environnement"
+  },
+  "jina_reader": {
+    "status": "non mesuré",
+    "reason": "Phase 1 limitée à trafilatura ; Docker inutilisable : CLI Docker introuvable dans l'environnement"
+  },
+  "environment": {
+    "python_version": "3.13.18",
+    "python_implementation": "CPython",
+    "python_executable": "/home/user/.venv/bin/python",
+    "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+    "packages": {
+      "trafilatura": "2.4.0",
+      "tiktoken": "0.14.0",
+      "lxml": "6.2.1",
+      "courlan": "1.5.0",
+      "htmldate": "1.11.0",
+      "dateparser": "1.5.1",
+      "regex": "2026.12.2",
+      "requests": "2.34.2",
+      "urllib3": "2.8.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "tzlocal": "5.4.5",
+      "tzdata": "2026.6",
+      "idna": "3.20"
+    },
+    "trafilatura_extract_options": {
+      "output_format": "markdown",
+      "include_formatting": true,
+      "include_links": true,
+      "include_tables": true,
+      "include_comments": false,
+      "with_metadata": false,
+      "favor_precision": false,
+      "favor_recall": false,
+      "deduplicate": false
+    },
+    "tokenizer": {
+      "library": "tiktoken",
+      "encoding": "cl100k_base",
+      "purpose": "comptage local de tokens",
+      "model_call": false
+    }
+  },
+  "manifests": [
+    {
+      "fixture": "article",
+      "file": "tests/fixtures/article/manifest.json",
+      "sha256": "1c0212b79de358f51aa706e2db7cbf4dfc7938000f76077a9fe919f130411f8b"
+    },
+    {
+      "fixture": "documentation",
+      "file": "tests/fixtures/documentation/manifest.json",
+      "sha256": "cc95aabcef77d00017233d214c3f0389ddc796a74af01b080852a64ef614a983"
+    },
+    {
+      "fixture": "product",
+      "file": "tests/fixtures/product/manifest.json",
+      "sha256": "eb3b39719a7052c034659780ce0bdc4c9f2b1257c36d828818fa34a7c754a272"
+    },
+    {
+      "fixture": "minimal",
+      "file": "tests/fixtures/minimal/manifest.json",
+      "sha256": "978d37d87e4ab122efb1acb5343cd0d57db6fb1e5d722b426c9162ed1144886a"
+    },
+    {
+      "fixture": "javascript",
+      "file": "tests/fixtures/javascript/manifest.json",
+      "sha256": "f558a91f7de91dadb2c6f87248aa56a4cf2b6ee6b5a0e6c691697bc947091169"
+    }
+  ],
+  "results": [
+    {
+      "fixture_id": "article",
+      "input_id": "complete",
+      "input_file": "tests/fixtures/article/source.html",
+      "input_sha256": "6a1b2ad8a53a22d224a31b013b73b6785c77d35470fc9714b91b01090de1b97b",
+      "output_file": "bench/results/phase1/extractions/article-complete.md",
+      "output_sha256": "9ced088b2ac4cd2e93ea37149ed0bbf286281868f7fbb0f67af488eb56822a72",
+      "extraction": {
+        "engine": "trafilatura",
+        "version": "2.4.0",
+        "returned_none": false,
+        "runs": 3,
+        "outputs_identical_across_runs": true
+      },
+      "A_content": {
+        "required_units": {
+          "title": true,
+          "introduction": true,
+          "first-heading": true,
+          "leaves": true,
+          "list-item": true,
+          "lichen-heading": true,
+          "lichen-text": true,
+          "quote": true
+        },
+        "required_present_count": 8,
+        "required_total": 8,
+        "required_recall": 1.0,
+        "missing_required_unit_ids": [],
+        "expected_missing_unit_ids": [],
+        "unexpected_missing_unit_ids": [],
+        "forbidden_units": {
+          "navigation": false,
+          "footer": false
+        },
+        "noise_unit_ids_present": [],
+        "noise_count": 0,
+        "content_lost_count": 0,
+        "unexpected_content_lost_count": 0,
+        "false_alert_control": {
+          "reference_loss_detected": false,
+          "missing_required_unit_ids": [],
+          "warning_would_be_false_alert": true,
+          "warning_system_evaluated": false,
+          "note": "Témoin sans perte de référence : un avertissement de perte serait une fausse alerte."
+        }
+      },
+      "B_bytes": {
+        "input_utf8_bytes": 1153,
+        "output_utf8_bytes": 470,
+        "delta_output_minus_input": -683,
+        "output_to_input_ratio": 0.40763226366001737
+      },
+      "C_tokens": {
+        "encoding": "cl100k_base",
+        "input_tokens": 354,
+        "output_tokens": 127,
+        "delta_output_minus_input": -227,
+        "output_to_input_ratio": 0.3587570621468927
+      },
+      "D_time": {
+        "measured_operation": "trafilatura.extract uniquement",
+        "runs_ms": [
+          2.990789000023142,
+          1.3163849999955346,
+          1.2091689999920163
+        ],
+        "median_ms": 1.3163849999955346,
+        "min_ms": 1.2091689999920163,
+        "max_ms": 2.990789000023142
+      }
+    },
+    {
+      "fixture_id": "article",
+      "input_id": "degraded",
+      "input_file": "tests/fixtures/article/degraded.html",
+      "input_sha256": "da165f2cafc0df4e5a750ea8098a7dc5c62bfb408824d439f72d766265846c91",
+      "output_file": "bench/results/phase1/extractions/article-degraded.md",
+      "output_sha256": "99ef47823e328ebaf94cb40772a5bad49ac01ccb92d3c6f5f126fe8f3f0fd07a",
+      "extraction": {
+        "engine": "trafilatura",
+        "version": "2.4.0",
+        "returned_none": false,
+        "runs": 3,
+        "outputs_identical_across_runs": true
+      },
+      "A_content": {
+        "required_units": {
+          "title": true,
+          "introduction": true,
+          "first-heading": true,
+          "leaves": true,
+          "list-item": true,
+          "lichen-heading": false,
+          "lichen-text": false,
+          "quote": true
+        },
+        "required_present_count": 6,
+        "required_total": 8,
+        "required_recall": 0.75,
+        "missing_required_unit_ids": [
+          "lichen-heading",
+          "lichen-text"
+        ],
+        "expected_missing_unit_ids": [
+          "lichen-heading",
+          "lichen-text"
+        ],
+        "unexpected_missing_unit_ids": [],
+        "forbidden_units": {
+          "navigation": false,
+          "footer": false
+        },
+        "noise_unit_ids_present": [],
+        "noise_count": 0,
+        "content_lost_count": 2,
+        "unexpected_content_lost_count": 0,
+        "degradation_control": {
+          "parent_input": "complete",
+          "parent_sha256": "6a1b2ad8a53a22d224a31b013b73b6785c77d35470fc9714b91b01090de1b97b",
+          "degraded_sha256": "da165f2cafc0df4e5a750ea8098a7dc5c62bfb408824d439f72d766265846c91",
+          "stage": "extractor_input",
+          "removed_selector": "#mur-aux-lichens",
+          "removed_unit_ids": [
+            "lichen-heading",
+            "lichen-text"
+          ],
+          "removed_units_present_in_parent_output": [
+            "lichen-heading",
+            "lichen-text"
+          ],
+          "removed_units_present_in_degraded_output": [],
+          "observation_matches_manifest": true,
+          "warning_from_manifest": "Extraction incomplète par rapport à la référence : la section « Le mur aux lichens » est absente de l’entrée fournie à l’extracteur.",
+          "warning_generated_by_extractor": false
+        }
+      },
+      "B_bytes": {
+        "input_utf8_bytes": 974,
+        "output_utf8_bytes": 364,
+        "delta_output_minus_input": -610,
+        "output_to_input_ratio": 0.3737166324435318
+      },
+      "C_tokens": {
+        "encoding": "cl100k_base",
+        "input_tokens": 293,
+        "output_tokens": 95,
+        "delta_output_minus_input": -198,
+        "output_to_input_ratio": 0.3242320819112628
+      },
+      "D_time": {
+        "measured_operation": "trafilatura.extract uniquement",
+        "runs_ms": [
+          1.223594000009598,
+          1.0433080000211703,
+          0.9759640000197578
+        ],
+        "median_ms": 1.0433080000211703,
+        "min_ms": 0.9759640000197578,
+        "max_ms": 1.223594000009598
+      }
+    },
+    {
+      "fixture_id": "documentation",
+      "input_id": "complete",
+      "input_file": "tests/fixtures/documentation/source.html",
+      "input_sha256": "8f292ca41a688955e063e5ca9a730bfb504ef6f977f67b3dd6865dbf9341ea2e",
+      "output_file": "bench/results/phase1/extractions/documentation-complete.md",
+      "output_sha256": "a70352feae3e2a7c8982eb3c41dd68c4316b2f2c1f3e381e1b3f4f7e52306def",
+      "extraction": {
+        "engine": "trafilatura",
+        "version": "2.4.0",
+        "returned_none": false,
+        "runs": 3,
+        "outputs_identical_across_runs": true
+      },
+      "A_content": {
+        "required_units": {
+          "title": true,
+          "introduction": true,
+          "prerequisite": true,
+          "install-code": true,
+          "activate-code": true,
+          "check-code": true,
+          "troubleshooting-heading": true,
+          "port-code": true
+        },
+        "required_present_count": 8,
+        "required_total": 8,
+        "required_recall": 1.0,
+        "missing_required_unit_ids": [],
+        "expected_missing_unit_ids": [],
+        "unexpected_missing_unit_ids": [],
+        "forbidden_units": {
+          "navigation": false,
+          "footer": false
+        },
+        "noise_unit_ids_present": [],
+        "noise_count": 0,
+        "content_lost_count": 0,
+        "unexpected_content_lost_count": 0,
+        "false_alert_control": {
+          "reference_loss_detected": false,
+          "missing_required_unit_ids": [],
+          "warning_would_be_false_alert": true,
+          "warning_system_evaluated": false,
+          "note": "Témoin sans perte de référence : un avertissement de perte serait une fausse alerte."
+        }
+      },
+      "B_bytes": {
+        "input_utf8_bytes": 1239,
+        "output_utf8_bytes": 544,
+        "delta_output_minus_input": -695,
+        "output_to_input_ratio": 0.4390637610976594
+      },
+      "C_tokens": {
+        "encoding": "cl100k_base",
+        "input_tokens": 374,
+        "output_tokens": 150,
+        "delta_output_minus_input": -224,
+        "output_to_input_ratio": 0.40106951871657753
+      },
+      "D_time": {
+        "measured_operation": "trafilatura.extract uniquement",
+        "runs_ms": [
+          1.7998559999909958,
+          1.4829929999962133,
+          1.6236470000023928
+        ],
+        "median_ms": 1.6236470000023928,
+        "min_ms": 1.4829929999962133,
+        "max_ms": 1.7998559999909958
+      }
+    },
+    {
+      "fixture_id": "documentation",
+      "input_id": "degraded",
+      "input_file": "tests/fixtures/documentation/degraded.html",
+      "input_sha256": "bbdf5ed41988757602e60473f81c514473fca9b76421e0877b81a746e8d36fee",
+      "output_file": "bench/results/phase1/extractions/documentation-degraded.md",
+      "output_sha256": "5d6ccfaf9e687500c2243db07b2a9f70faccc7e82703c0f4b4386c30fe434e51",
+      "extraction": {
+        "engine": "trafilatura",
+        "version": "2.4.0",
+        "returned_none": false,
+        "runs": 3,
+        "outputs_identical_across_runs": true
+      },
+      "A_content": {
+        "required_units": {
+          "title": true,
+          "introduction": true,
+          "prerequisite": true,
+          "install-code": true,
+          "activate-code": true,
+          "check-code": true,
+          "troubleshooting-heading": false,
+          "port-code": false
+        },
+        "required_present_count": 6,
+        "required_total": 8,
+        "required_recall": 0.75,
+        "missing_required_unit_ids": [
+          "troubleshooting-heading",
+          "port-code"
+        ],
+        "expected_missing_unit_ids": [
+          "troubleshooting-heading",
+          "port-code"
+        ],
+        "unexpected_missing_unit_ids": [],
+        "forbidden_units": {
+          "navigation": false,
+          "footer": false
+        },
+        "noise_unit_ids_present": [],
+        "noise_count": 0,
+        "content_lost_count": 2,
+        "unexpected_content_lost_count": 0,
+        "degradation_control": {
+          "parent_input": "complete",
+          "parent_sha256": "8f292ca41a688955e063e5ca9a730bfb504ef6f977f67b3dd6865dbf9341ea2e",
+          "degraded_sha256": "bbdf5ed41988757602e60473f81c514473fca9b76421e0877b81a746e8d36fee",
+          "stage": "extractor_input",
+          "removed_selector": "#depannage",
+          "removed_unit_ids": [
+            "troubleshooting-heading",
+            "port-code"
+          ],
+          "removed_units_present_in_parent_output": [
+            "troubleshooting-heading",
+            "port-code"
+          ],
+          "removed_units_present_in_degraded_output": [],
+          "observation_matches_manifest": true,
+          "warning_from_manifest": "Extraction incomplète par rapport à la référence : la section « Dépannage » est absente de l’entrée fournie à l’extracteur.",
+          "warning_generated_by_extractor": false
+        }
+      },
+      "B_bytes": {
+        "input_utf8_bytes": 1023,
+        "output_utf8_bytes": 423,
+        "delta_output_minus_input": -600,
+        "output_to_input_ratio": 0.41348973607038125
+      },
+      "C_tokens": {
+        "encoding": "cl100k_base",
+        "input_tokens": 304,
+        "output_tokens": 115,
+        "delta_output_minus_input": -189,
+        "output_to_input_ratio": 0.3782894736842105
+      },
+      "D_time": {
+        "measured_operation": "trafilatura.extract uniquement",
+        "runs_ms": [
+          1.3534699999979694,
+          1.3095340000006672,
+          1.3270569999974668
+        ],
+        "median_ms": 1.3270569999974668,
+        "min_ms": 1.3095340000006672,
+        "max_ms": 1.3534699999979694
+      }
+    },
+    {
+      "fixture_id": "product",
+      "input_id": "complete",
+      "input_file": "tests/fixtures/product/source.html",
+      "input_sha256": "39954a37c02a8dcd0907c5a82b2d3ee283c3c50d12a82eb7074f65448acf4525",
+      "output_file": "bench/results/phase1/extractions/product-complete.md",
+      "output_sha256": "9c67040d4e7b0ab85a439124c63a0e4f0447c23516783c62d5e872ff70527239",
+      "extraction": {
+        "engine": "trafilatura",
+        "version": "2.4.0",
+        "returned_none": false,
+        "runs": 3,
+        "outputs_identical_across_runs": true
+      },
+      "A_content": {
+        "required_units": {
+          "title": true,
+          "price": true,
+          "availability": true,
+          "description": true,
+          "feature": true
+        },
+        "required_present_count": 5,
+        "required_total": 5,
+        "required_recall": 1.0,
+        "missing_required_unit_ids": [],
+        "expected_missing_unit_ids": [],
+        "unexpected_missing_unit_ids": [],
+        "forbidden_units": {
+          "navigation": true,
+          "footer": false
+        },
+        "noise_unit_ids_present": [
+          "navigation"
+        ],
+        "noise_count": 1,
+        "content_lost_count": 0,
+        "unexpected_content_lost_count": 0,
+        "false_alert_control": {
+          "reference_loss_detected": false,
+          "missing_required_unit_ids": [],
+          "warning_would_be_false_alert": true,
+          "warning_system_evaluated": false,
+          "note": "Témoin sans perte de référence : un avertissement de perte serait une fausse alerte."
+        }
+      },
+      "B_bytes": {
+        "input_utf8_bytes": 1125,
+        "output_utf8_bytes": 173,
+        "delta_output_minus_input": -952,
+        "output_to_input_ratio": 0.1537777777777778
+      },
+      "C_tokens": {
+        "encoding": "cl100k_base",
+        "input_tokens": 356,
+        "output_tokens": 56,
+        "delta_output_minus_input": -300,
+        "output_to_input_ratio": 0.15730337078651685
+      },
+      "D_time": {
+        "measured_operation": "trafilatura.extract uniquement",
+        "runs_ms": [
+          2.3180259999833197,
+          1.4681490000043596,
+          1.3683890000208976
+        ],
+        "median_ms": 1.4681490000043596,
+        "min_ms": 1.3683890000208976,
+        "max_ms": 2.3180259999833197
+      },
+      "json_ld": {
+        "format": "json-ld",
+        "input_block_count": 1,
+        "input_valid_json": true,
+        "input_required_fields_present": {
+          "name": true,
+          "sku": true,
+          "offers.price": true,
+          "offers.priceCurrency": true,
+          "offers.availability": true
+        },
+        "output_json_ld_block_present": false,
+        "note": "La présence des informations visibles ne vaut pas préservation du bloc JSON-LD."
+      }
+    },
+    {
+      "fixture_id": "minimal",
+      "input_id": "complete",
+      "input_file": "tests/fixtures/minimal/source.html",
+      "input_sha256": "5325cdc2429f38f5d62642c268bc9e33da3bc1565b6c751320697f2ad4ff73f8",
+      "output_file": "bench/results/phase1/extractions/minimal-complete.md",
+      "output_sha256": "3336305679124842b545f4043c49ef33c9db6ba820547487e519207a76b9b83c",
+      "extraction": {
+        "engine": "trafilatura",
+        "version": "2.4.0",
+        "returned_none": false,
+        "runs": 3,
+        "outputs_identical_across_runs": true
+      },
+      "A_content": {
+        "required_units": {
+          "title": true,
+          "content": true
+        },
+        "required_present_count": 2,
+        "required_total": 2,
+        "required_recall": 1.0,
+        "missing_required_unit_ids": [],
+        "expected_missing_unit_ids": [],
+        "unexpected_missing_unit_ids": [],
+        "forbidden_units": {
+          "navigation": true,
+          "footer": false
+        },
+        "noise_unit_ids_present": [
+          "navigation"
+        ],
+        "noise_count": 1,
+        "content_lost_count": 0,
+        "unexpected_content_lost_count": 0,
+        "false_alert_control": {
+          "reference_loss_detected": false,
+          "missing_required_unit_ids": [],
+          "warning_would_be_false_alert": true,
+          "warning_system_evaluated": false,
+          "note": "Témoin sans perte de référence : un avertissement de perte serait une fausse alerte."
+        }
+      },
+      "B_bytes": {
+        "input_utf8_bytes": 328,
+        "output_utf8_bytes": 61,
+        "delta_output_minus_input": -267,
+        "output_to_input_ratio": 0.18597560975609756
+      },
+      "C_tokens": {
+        "encoding": "cl100k_base",
+        "input_tokens": 106,
+        "output_tokens": 18,
+        "delta_output_minus_input": -88,
+        "output_to_input_ratio": 0.16981132075471697
+      },
+      "D_time": {
+        "measured_operation": "trafilatura.extract uniquement",
+        "runs_ms": [
+          1.1064569999916785,
+          0.886047000022927,
+          0.8339430000035009
+        ],
+        "median_ms": 0.886047000022927,
+        "min_ms": 0.8339430000035009,
+        "max_ms": 1.1064569999916785
+      }
+    },
+    {
+      "fixture_id": "javascript",
+      "input_id": "complete",
+      "input_file": "tests/fixtures/javascript/source.html",
+      "input_sha256": "0948d5e22cc3a475601fe9ed975ec7b1896aea369a4d10bbd65bbf50ee2f9a7e",
+      "output_file": "bench/results/phase1/extractions/javascript-complete.md",
+      "output_sha256": "d9005a5fe776598558788983e609d5723726529d260d50ef51d354db854ed123",
+      "extraction": {
+        "engine": "trafilatura",
+        "version": "2.4.0",
+        "returned_none": false,
+        "runs": 3,
+        "outputs_identical_across_runs": true
+      },
+      "A_content": {
+        "required_units": {
+          "title": true,
+          "loading": true,
+          "noscript": true
+        },
+        "required_present_count": 3,
+        "required_total": 3,
+        "required_recall": 1.0,
+        "missing_required_unit_ids": [],
+        "expected_missing_unit_ids": [],
+        "unexpected_missing_unit_ids": [],
+        "forbidden_units": {
+          "navigation": true,
+          "footer": false
+        },
+        "noise_unit_ids_present": [
+          "navigation"
+        ],
+        "noise_count": 1,
+        "content_lost_count": 0,
+        "unexpected_content_lost_count": 0,
+        "false_alert_control": {
+          "reference_loss_detected": false,
+          "missing_required_unit_ids": [],
+          "warning_would_be_false_alert": true,
+          "warning_system_evaluated": false,
+          "note": "Témoin sans perte de référence : un avertissement de perte serait une fausse alerte."
+        },
+        "browser_reference_static_observation": {
+          "dynamic_units_present_without_javascript": {
+            "dynamic-heading": false,
+            "dynamic-content": false
+          },
+          "expected_in_static_mode": false,
+          "note": "Observation statique seulement. La référence navigateur n'est pas un échec attendu du moteur statique."
+        }
+      },
+      "B_bytes": {
+        "input_utf8_bytes": 902,
+        "output_utf8_bytes": 124,
+        "delta_output_minus_input": -778,
+        "output_to_input_ratio": 0.13747228381374724
+      },
+      "C_tokens": {
+        "encoding": "cl100k_base",
+        "input_tokens": 237,
+        "output_tokens": 34,
+        "delta_output_minus_input": -203,
+        "output_to_input_ratio": 0.14345991561181434
+      },
+      "D_time": {
+        "measured_operation": "trafilatura.extract uniquement",
+        "runs_ms": [
+          1.4853960000209554,
+          1.163144000003058,
+          1.1228150000022197
+        ],
+        "median_ms": 1.163144000003058,
+        "min_ms": 1.1228150000022197,
+        "max_ms": 1.4853960000209554
+      }
+    }
+  ],
+  "degradation_witnesses": [
+    {
+      "fixture": "article",
+      "input": "degraded",
+      "one_line": {
+        "text": "Fixture article, entrée degraded : extraction incomplète par rapport à la référence ; bloc #mur-aux-lichens absent de l’entrée fournie à l’extracteur (unités : lichen-heading, lichen-text).",
+        "bytes": 201,
+        "tokens": 51
+      },
+      "provenance_block": {
+        "text": "{\n  \"fixture\": \"article\",\n  \"input\": \"degraded\",\n  \"input_sha256\": \"da165f2cafc0df4e5a750ea8098a7dc5c62bfb408824d439f72d766265846c91\",\n  \"reference\": {\n    \"input\": \"complete\",\n    \"sha256\": \"6a1b2ad8a53a22d224a31b013b73b6785c77d35470fc9714b91b01090de1b97b\"\n  },\n  \"removed_selector\": \"#mur-aux-lichens\",\n  \"removed_unit_ids\": [\n    \"lichen-heading\",\n    \"lichen-text\"\n  ],\n  \"stage\": \"extractor_input\",\n  \"warning\": \"Extraction incomplète par rapport à la référence : la section « Le mur aux lichens » est absente de l’entrée fournie à l’extracteur.\"\n}",
+        "bytes": 565,
+        "tokens": 206
+      },
+      "delta_bytes_provenance_minus_one_line": 364,
+      "delta_tokens_provenance_minus_one_line": 155,
+      "same_actionable_loss_fields": {
+        "selector_in_both": true,
+        "all_removed_unit_ids_in_both": true
+      },
+      "phase2_utility": "non mesurée"
+    },
+    {
+      "fixture": "documentation",
+      "input": "degraded",
+      "one_line": {
+        "text": "Fixture documentation, entrée degraded : extraction incomplète par rapport à la référence ; bloc #depannage absent de l’entrée fournie à l’extracteur (unités : troubleshooting-heading, port-code).",
+        "bytes": 208,
+        "tokens": 46
+      },
+      "provenance_block": {
+        "text": "{\n  \"fixture\": \"documentation\",\n  \"input\": \"degraded\",\n  \"input_sha256\": \"bbdf5ed41988757602e60473f81c514473fca9b76421e0877b81a746e8d36fee\",\n  \"reference\": {\n    \"input\": \"complete\",\n    \"sha256\": \"8f292ca41a688955e063e5ca9a730bfb504ef6f977f67b3dd6865dbf9341ea2e\"\n  },\n  \"removed_selector\": \"#depannage\",\n  \"removed_unit_ids\": [\n    \"troubleshooting-heading\",\n    \"port-code\"\n  ],\n  \"stage\": \"extractor_input\",\n  \"warning\": \"Extraction incomplète par rapport à la référence : la section « Dépannage » est absente de l’entrée fournie à l’extracteur.\"\n}",
+        "bytes": 564,
+        "tokens": 197
+      },
+      "delta_bytes_provenance_minus_one_line": 356,
+      "delta_tokens_provenance_minus_one_line": 151,
+      "same_actionable_loss_fields": {
+        "selector_in_both": true,
+        "all_removed_unit_ids_in_both": true
+      },
+      "phase2_utility": "non mesurée"
+    }
+  ],
+  "limits": [
+    "Cinq fixtures synthétiques et un seul moteur : résultat indicatif, pas statistique.",
+    "Les tokens cl100k_base sont une convention de mesure, pas un comptage universel.",
+    "Le contenu navigateur de la fixture JavaScript n'est pas mesuré en mode statique.",
+    "Jina Reader est non mesuré."
+  ]
+}

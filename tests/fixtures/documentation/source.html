@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Installer le serveur d’exemple — Documentation fictive</title>
+</head>
+<body>
+  <nav>Documentation · API · Exemples · Support</nav>
+  <main>
+    <h1>Installer le serveur d’exemple</h1>
+    <p>Ce document fictif montre comment installer un serveur local nommé exemple_serveur.</p>
+    <section id="prerequis">
+      <h2>Prérequis</h2>
+      <p>Utiliser Python 3.11 ou une version ultérieure.</p>
+    </section>
+    <section id="installation">
+      <h2>Installation</h2>
+      <p>Créer un environnement virtuel, puis activer cet environnement.</p>
+      <pre><code>python -m venv .venv
+source .venv/bin/activate</code></pre>
+    </section>
+    <section id="verification">
+      <h2>Vérification</h2>
+      <p>Lancer la commande de contrôle suivante :</p>
+      <pre><code>python -m exemple_serveur --check</code></pre>
+    </section>
+    <section id="depannage">
+      <h2>Dépannage</h2>
+      <p>Si le port par défaut est occupé, choisir un autre port local.</p>
+      <pre><code>python -m exemple_serveur --port 8080</code></pre>
+    </section>
+  </main>
+  <footer>Documentation fictive — Ne pas utiliser en production</footer>
+</body>
+</html>

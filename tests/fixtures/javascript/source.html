@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Carnet dynamique — Fixture fictive</title>
+</head>
+<body>
+  <nav>Carnets · Relevés · Contact</nav>
+  <main id="content">
+    <h1>Carnet dynamique</h1>
+    <p id="loading">Chargement du carnet…</p>
+  </main>
+  <noscript>
+    <p>Activez JavaScript pour afficher le relevé complet.</p>
+  </noscript>
+  <footer>Station fictive — Relevés imaginaires</footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const root = document.getElementById("content");
+      const heading = document.createElement("h2");
+      const paragraph = document.createElement("p");
+      heading.textContent = "Relevé du matin";
+      paragraph.textContent = "Le capteur imaginaire indique douze degrés près du ruisseau.";
+      root.replaceChildren(heading, paragraph);
+    });
+  </script>
+</body>
+</html>

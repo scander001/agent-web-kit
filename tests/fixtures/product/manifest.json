@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "id": "product",
+  "title": "Lampe Atelier",
+  "type": "product",
+  "synthetic": true,
+  "license": "MIT",
+  "created": "2026-12-03",
+  "language": "fr",
+  "source_url": null,
+  "structured_data": {
+    "format": "json-ld",
+    "required_fields": ["name", "sku", "offers.price", "offers.priceCurrency", "offers.availability"]
+  },
+  "inputs": [
+    {
+      "id": "complete",
+      "file": "source.html",
+      "sha256": "39954a37c02a8dcd0907c5a82b2d3ee283c3c50d12a82eb7074f65448acf4525",
+      "mode": "static",
+      "required_units": [
+        {"id": "title", "text": "Lampe Atelier"},
+        {"id": "price", "text": "42,00 €"},
+        {"id": "availability", "text": "En stock"},
+        {"id": "description", "text": "Lampe de bureau fictive à intensité réglable."},
+        {"id": "feature", "text": "Variateur tactile"}
+      ],
+      "forbidden_units": [
+        {"id": "navigation", "text": "Boutique · Luminaires · Panier"},
+        {"id": "footer", "text": "Boutique fictive — Aucun paiement réel"}
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "price-question",
+      "question": "Quel est le prix affiché de la Lampe Atelier ?",
+      "answer": "42,00 €"
+    }
+  ]
+}
