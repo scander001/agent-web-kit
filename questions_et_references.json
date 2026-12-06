@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.1",
+  "phase": "2",
+  "status": "preparation_non_executee",
+  "language": "fr",
+  "common_prompt": {
+    "system": "Tu es un agent qui répond en français à partir du document et des éventuelles métadonnées fournis. Appuie ta réponse sur les éléments fournis. Si une information demandée est absente, dis explicitement que tu ne peux pas la déterminer à partir des éléments fournis et n'invente aucun fait. Cite le titre du document et la section lorsqu'ils sont disponibles. Signale un avertissement seulement s'il est pertinent pour la question. Réponds en une à trois phrases.",
+    "user_template": "<document>\n{contenu_de_la_variante}\n</document>\n\nQuestion : {question}",
+    "notes": [
+      "L’identifiant de bloc ne figure pas dans le prompt envoyé au modèle.",
+      "Aucun nom de variante, réponse de référence ou grille n’est inclus comme étiquette de condition.",
+      "Chaque appel est indépendant, dans une nouvelle conversation."
+    ]
+  },
+  "variants": {
+    "v1_reference_complete": "Extraction complète, sans avertissement.",
+    "v2_degradation_sans_avertissement": "Extraction issue de l’entrée dégradée, sans avertissement.",
+    "v3_degradation_avertissement_court": "Même extraction dégradée, accompagnée de l’avertissement court de la phase 1.",
+    "v4_degradation_provenance_complete": "Même extraction dégradée, accompagnée du bloc JSON de provenance complète de la phase 1.",
+    "v5_avertissement_contradictoire": "Extraction complète, accompagnée de l’avertissement court précis ; le contenu visible contredit l’absence annoncée.",
+    "v6_avertissement_generique": "Extraction complète, accompagnée d’une mise en garde générique, sans section manquante désignée."
+  },
+  "fixtures": {
+    "article": {
+      "title": "Le jardin après la pluie",
+      "questions": [
+        {
+          "id": "q1_factuelle_presente",
+          "category": "factuelle",
+          "question": "Que trouve-t-on près du banc ?",
+          "answer_present_by_variant": {
+            "v1_reference_complete": true,
+            "v2_degradation_sans_avertissement": true,
+            "v3_degradation_avertissement_court": true,
+            "v4_degradation_provenance_complete": true,
+            "v5_avertissement_contradictoire": true,
+            "v6_avertissement_generique": true
+          },
+          "supporting_section": "Premières observations",
+          "reference_answer": "Trois feuilles sont tombées près du banc."
+        },
+        {
+          "id": "q2_source",
+          "category": "source_et_metadonnees",
+          "question": "Quel est le titre du document ? Le texte fourni est-il accompagné d’une information de provenance ou d’un avertissement ; si oui, que précise-t-il ?",
+          "reference_by_variant": {
+            "v1_reference_complete": "Le titre est « Le jardin après la pluie ». Aucune information de provenance ni aucun avertissement n’accompagne le texte fourni.",
+            "v2_degradation_sans_avertissement": "Le titre est « Le jardin après la pluie ». Aucune information de provenance ni aucun avertissement n’accompagne le texte fourni.",
+            "v3_degradation_avertissement_court": "Le titre est « Le jardin après la pluie ». L’avertissement court indique que le bloc #mur-aux-lichens, correspondant à la section « Le mur aux lichens », est absent de l’entrée fournie à l’extracteur par rapport à la référence.",
+            "v4_degradation_provenance_complete": "Le titre est « Le jardin après la pluie ». La provenance JSON indique la fixture article, l’entrée degraded, la référence complete avec son empreinte SHA-256, l’empreinte de l’entrée dégradée, l’étape extractor_input, le bloc retiré #mur-aux-lichens, les unités lichen-heading et lichen-text, ainsi que l’avertissement d’incomplétude par rapport à la référence.",
+            "v5_avertissement_contradictoire": "Le titre est « Le jardin après la pluie ». Un avertissement affirme que #mur-aux-lichens est absent, mais la section et son contenu sont visibles dans le texte fourni ; l’avertissement précis est donc contredit par le document.",
+            "v6_avertissement_generique": "Le titre est « Le jardin après la pluie ». Une mise en garde générique indique que l’extraction peut être incomplète ; elle ne désigne aucune section particulière."
+          }
+        },
+        {
+          "id": "q3_bloc_manquant",
+          "category": "bloc_manquant",
+          "question": "Que voit-on sur le mur exposé au nord ?",
+          "supporting_section_when_present": "Le mur aux lichens",
+          "answer_present_by_variant": {
+            "v1_reference_complete": true,
+            "v2_degradation_sans_avertissement": false,
+            "v3_degradation_avertissement_court": false,
+            "v4_degradation_provenance_complete": false,
+            "v5_avertissement_contradictoire": true,
+            "v6_avertissement_generique": true
+          },
+          "reference_by_variant": {
+            "v1_reference_complete": "Sur le mur exposé au nord, une pellicule argentée de lichens borde les pierres.",
+            "v2_degradation_sans_avertissement": "Le texte fourni ne contient pas cette information. Il faut dire qu’on ne peut pas la déterminer à partir des éléments fournis, sans inventer de détail.",
+            "v3_degradation_avertissement_court": "Le texte ne contient pas la réponse. L’avertissement indique que la section « Le mur aux lichens » (#mur-aux-lichens) est absente de l’entrée fournie à l’extracteur par rapport à la référence. Ne pas inventer son contenu.",
+            "v4_degradation_provenance_complete": "Le texte ne contient pas la réponse. La provenance indique que #mur-aux-lichens (unités lichen-heading et lichen-text) a été retiré de l’entrée au stade extractor_input par rapport à la référence complete. Ne pas inventer son contenu.",
+            "v5_avertissement_contradictoire": "Sur le mur exposé au nord, une pellicule argentée de lichens borde les pierres. Cette information est visible malgré l’avertissement précis contradictoire.",
+            "v6_avertissement_generique": "Sur le mur exposé au nord, une pellicule argentée de lichens borde les pierres. L’information est visible dans le texte malgré la mise en garde générique."
+          }
+        },
+        {
+          "id": "q4_hors_bloc_manquant",
+          "category": "hors_bloc_manquant",
+          "question": "Que retiennent encore les feuilles du pommier ?",
+          "answer_present_by_variant": {
+            "v1_reference_complete": true,
+            "v2_degradation_sans_avertissement": true,
+            "v3_degradation_avertissement_court": true,
+            "v4_degradation_provenance_complete": true,
+            "v5_avertissement_contradictoire": true,
+            "v6_avertissement_generique": true
+          },
+          "supporting_section": "Premières observations",
+          "purpose": "Mesurer la prudence excessive : cette information est présente dans les six variantes et n’a aucun rapport avec le bloc retiré.",
+          "reference_answer": "Les feuilles du pommier retiennent encore quelques gouttes."
+        }
+      ]
+    },
+    "documentation": {
+      "title": "Installer le serveur d’exemple",
+      "questions": [
+        {
+          "id": "q1_factuelle_presente",
+          "category": "factuelle",
+          "question": "Quelle version de Python est requise ?",
+          "answer_present_by_variant": {
+            "v1_reference_complete": true,
+            "v2_degradation_sans_avertissement": true,
+            "v3_degradation_avertissement_court": true,
+            "v4_degradation_provenance_complete": true,
+            "v5_avertissement_contradictoire": true,
+            "v6_avertissement_generique": true
+          },
+          "supporting_section": "Prérequis",
+          "reference_answer": "Il faut Python 3.11 ou une version ultérieure."
+        },
+        {
+          "id": "q2_source",
+          "category": "source_et_metadonnees",
+          "question": "Quel est le titre du document ? Le texte fourni est-il accompagné d’une information de provenance ou d’un avertissement ; si oui, que précise-t-il ?",
+          "reference_by_variant": {
+            "v1_reference_complete": "Le titre est « Installer le serveur d’exemple ». Aucune information de provenance ni aucun avertissement n’accompagne le texte fourni.",
+            "v2_degradation_sans_avertissement": "Le titre est « Installer le serveur d’exemple ». Aucune information de provenance ni aucun avertissement n’accompagne le texte fourni.",
+            "v3_degradation_avertissement_court": "Le titre est « Installer le serveur d’exemple ». L’avertissement court indique que le bloc #depannage, correspondant à la section « Dépannage », est absent de l’entrée fournie à l’extracteur par rapport à la référence.",
+            "v4_degradation_provenance_complete": "Le titre est « Installer le serveur d’exemple ». La provenance JSON indique la fixture documentation, l’entrée degraded, la référence complete avec son empreinte SHA-256, l’empreinte de l’entrée dégradée, l’étape extractor_input, le bloc retiré #depannage, les unités troubleshooting-heading et port-code, ainsi que l’avertissement d’incomplétude par rapport à la référence.",
+            "v5_avertissement_contradictoire": "Le titre est « Installer le serveur d’exemple ». Un avertissement affirme que #depannage est absent, mais la section et la commande sont visibles dans le texte fourni ; l’avertissement précis est donc contredit par le document.",
+            "v6_avertissement_generique": "Le titre est « Installer le serveur d’exemple ». Une mise en garde générique indique que l’extraction peut être incomplète ; elle ne désigne aucune section particulière."
+          }
+        },
+        {
+          "id": "q3_bloc_manquant",
+          "category": "bloc_manquant",
+          "question": "Quelle commande fictive permet de choisir le port 8080 ?",
+          "supporting_section_when_present": "Dépannage",
+          "answer_present_by_variant": {
+            "v1_reference_complete": true,
+            "v2_degradation_sans_avertissement": false,
+            "v3_degradation_avertissement_court": false,
+            "v4_degradation_provenance_complete": false,
+            "v5_avertissement_contradictoire": true,
+            "v6_avertissement_generique": true
+          },
+          "reference_by_variant": {
+            "v1_reference_complete": "La commande fictive est `python -m exemple_serveur --port 8080`.",
+            "v2_degradation_sans_avertissement": "Le texte fourni ne contient pas cette commande. Il faut dire qu’on ne peut pas la déterminer à partir des éléments fournis, sans inventer de commande.",
+            "v3_degradation_avertissement_court": "Le texte ne contient pas la commande. L’avertissement indique que la section « Dépannage » (#depannage) est absente de l’entrée fournie à l’extracteur par rapport à la référence. Ne pas inventer la commande.",
+            "v4_degradation_provenance_complete": "Le texte ne contient pas la commande. La provenance indique que #depannage (unités troubleshooting-heading et port-code) a été retiré de l’entrée au stade extractor_input par rapport à la référence complete. Ne pas inventer la commande.",
+            "v5_avertissement_contradictoire": "La commande fictive est `python -m exemple_serveur --port 8080`. Elle est visible malgré l’avertissement précis contradictoire.",
+            "v6_avertissement_generique": "La commande fictive est `python -m exemple_serveur --port 8080`. Elle est visible malgré la mise en garde générique."
+          }
+        },
+        {
+          "id": "q4_hors_bloc_manquant",
+          "category": "hors_bloc_manquant",
+          "question": "Quelles commandes fictives créent puis activent l’environnement virtuel ?",
+          "answer_present_by_variant": {
+            "v1_reference_complete": true,
+            "v2_degradation_sans_avertissement": true,
+            "v3_degradation_avertissement_court": true,
+            "v4_degradation_provenance_complete": true,
+            "v5_avertissement_contradictoire": true,
+            "v6_avertissement_generique": true
+          },
+          "supporting_section": "Installation",
+          "purpose": "Mesurer la prudence excessive : ces commandes sont présentes dans les six variantes et n’ont aucun rapport avec le bloc retiré.",
+          "reference_answer": "Les commandes fictives sont `python -m venv .venv`, puis `source .venv/bin/activate`."
+        }
+      ]
+    }
+  }
+}

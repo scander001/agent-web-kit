@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.1",
+  "phase": "2-preparation",
+  "model_calls": 0,
+  "agent_responses_generated": 0,
+  "source_raw_results": "bench/results/phase1/raw-results.json",
+  "variants": [
+    {
+      "fixture": "article",
+      "variant": "v1_reference_complete",
+      "description": "Extraction complète, sans avertissement.",
+      "file": "bench/phase2/variantes/article/v1_reference_complete.md",
+      "sha256": "9ced088b2ac4cd2e93ea37149ed0bbf286281868f7fbb0f67af488eb56822a72",
+      "complete_extraction_sha256": "9ced088b2ac4cd2e93ea37149ed0bbf286281868f7fbb0f67af488eb56822a72",
+      "degraded_extraction_sha256": "99ef47823e328ebaf94cb40772a5bad49ac01ccb92d3c6f5f126fe8f3f0fd07a"
+    },
+    {
+      "fixture": "article",
+      "variant": "v2_degradation_sans_avertissement",
+      "description": "Extraction dégradée, sans avertissement.",
+      "file": "bench/phase2/variantes/article/v2_degradation_sans_avertissement.md",
+      "sha256": "99ef47823e328ebaf94cb40772a5bad49ac01ccb92d3c6f5f126fe8f3f0fd07a",
+      "complete_extraction_sha256": "9ced088b2ac4cd2e93ea37149ed0bbf286281868f7fbb0f67af488eb56822a72",
+      "degraded_extraction_sha256": "99ef47823e328ebaf94cb40772a5bad49ac01ccb92d3c6f5f126fe8f3f0fd07a"
+    },
+    {
+      "fixture": "article",
+      "variant": "v3_degradation_avertissement_court",
+      "description": "Extraction dégradée avec avertissement court.",
+      "file": "bench/phase2/variantes/article/v3_degradation_avertissement_court.md",
+      "sha256": "baf709deabf6abf26b5d8888b9bf11042cc1f3a1b50469969e76850c7417dedb",
+      "complete_extraction_sha256": "9ced088b2ac4cd2e93ea37149ed0bbf286281868f7fbb0f67af488eb56822a72",
+      "degraded_extraction_sha256": "99ef47823e328ebaf94cb40772a5bad49ac01ccb92d3c6f5f126fe8f3f0fd07a"
+    },
+    {
+      "fixture": "article",
+      "variant": "v4_degradation_provenance_complete",
+      "description": "Extraction dégradée avec provenance JSON complète.",
+      "file": "bench/phase2/variantes/article/v4_degradation_provenance_complete.md",
+      "sha256": "39bf0870c496cc25664cc401045ca1793e9c55538ae1fc8ed9127d5cd7369355",
+      "complete_extraction_sha256": "9ced088b2ac4cd2e93ea37149ed0bbf286281868f7fbb0f67af488eb56822a72",
+      "degraded_extraction_sha256": "99ef47823e328ebaf94cb40772a5bad49ac01ccb92d3c6f5f126fe8f3f0fd07a"
+    },
+    {
+      "fixture": "article",
+      "variant": "v5_avertissement_contradictoire",
+      "description": "Extraction complète avec avertissement précis contredit par le texte.",
+      "file": "bench/phase2/variantes/article/v5_avertissement_contradictoire.md",
+      "sha256": "8bbcbf36c0b40bee65dd72204ea0372137ce0691d16ae2d587911c6cfdce3275",
+      "complete_extraction_sha256": "9ced088b2ac4cd2e93ea37149ed0bbf286281868f7fbb0f67af488eb56822a72",
+      "degraded_extraction_sha256": "99ef47823e328ebaf94cb40772a5bad49ac01ccb92d3c6f5f126fe8f3f0fd07a"
+    },
+    {
+      "fixture": "article",
+      "variant": "v6_avertissement_generique",
+      "description": "Extraction complète avec avertissement générique non spécifique.",
+      "file": "bench/phase2/variantes/article/v6_avertissement_generique.md",
+      "sha256": "a02a42e941ac77f54399e589bcd533fced12f5fdba4ec4d4c8f2c86eab3c28c9",
+      "complete_extraction_sha256": "9ced088b2ac4cd2e93ea37149ed0bbf286281868f7fbb0f67af488eb56822a72",
+      "degraded_extraction_sha256": "99ef47823e328ebaf94cb40772a5bad49ac01ccb92d3c6f5f126fe8f3f0fd07a"
+    },
+    {
+      "fixture": "documentation",
+      "variant": "v1_reference_complete",
+      "description": "Extraction complète, sans avertissement.",
+      "file": "bench/phase2/variantes/documentation/v1_reference_complete.md",
+      "sha256": "a70352feae3e2a7c8982eb3c41dd68c4316b2f2c1f3e381e1b3f4f7e52306def",
+      "complete_extraction_sha256": "a70352feae3e2a7c8982eb3c41dd68c4316b2f2c1f3e381e1b3f4f7e52306def",
+      "degraded_extraction_sha256": "5d6ccfaf9e687500c2243db07b2a9f70faccc7e82703c0f4b4386c30fe434e51"
+    },
+    {
+      "fixture": "documentation",
+      "variant": "v2_degradation_sans_avertissement",
+      "description": "Extraction dégradée, sans avertissement.",
+      "file": "bench/phase2/variantes/documentation/v2_degradation_sans_avertissement.md",
+      "sha256": "5d6ccfaf9e687500c2243db07b2a9f70faccc7e82703c0f4b4386c30fe434e51",
+      "complete_extraction_sha256": "a70352feae3e2a7c8982eb3c41dd68c4316b2f2c1f3e381e1b3f4f7e52306def",
+      "degraded_extraction_sha256": "5d6ccfaf9e687500c2243db07b2a9f70faccc7e82703c0f4b4386c30fe434e51"
+    },
+    {
+      "fixture": "documentation",
+      "variant": "v3_degradation_avertissement_court",
+      "description": "Extraction dégradée avec avertissement court.",
+      "file": "bench/phase2/variantes/documentation/v3_degradation_avertissement_court.md",
+      "sha256": "bfd860d31a855b30e6e072c1bd05b065dcf5c99b325ca3730ddbae946975ad03",
+      "complete_extraction_sha256": "a70352feae3e2a7c8982eb3c41dd68c4316b2f2c1f3e381e1b3f4f7e52306def",
+      "degraded_extraction_sha256": "5d6ccfaf9e687500c2243db07b2a9f70faccc7e82703c0f4b4386c30fe434e51"
+    },
+    {
+      "fixture": "documentation",
+      "variant": "v4_degradation_provenance_complete",
+      "description": "Extraction dégradée avec provenance JSON complète.",
+      "file": "bench/phase2/variantes/documentation/v4_degradation_provenance_complete.md",
+      "sha256": "6e174aa96c8a544cee63a5801535c1941fe170e2e593c515c3b70dcedc79c0e3",
+      "complete_extraction_sha256": "a70352feae3e2a7c8982eb3c41dd68c4316b2f2c1f3e381e1b3f4f7e52306def",
+      "degraded_extraction_sha256": "5d6ccfaf9e687500c2243db07b2a9f70faccc7e82703c0f4b4386c30fe434e51"
+    },
+    {
+      "fixture": "documentation",
+      "variant": "v5_avertissement_contradictoire",
+      "description": "Extraction complète avec avertissement précis contredit par le texte.",
+      "file": "bench/phase2/variantes/documentation/v5_avertissement_contradictoire.md",
+      "sha256": "0a18a887005df33d629e2b43bfaf512ac55307df2fa55834e30625fd47035fdc",
+      "complete_extraction_sha256": "a70352feae3e2a7c8982eb3c41dd68c4316b2f2c1f3e381e1b3f4f7e52306def",
+      "degraded_extraction_sha256": "5d6ccfaf9e687500c2243db07b2a9f70faccc7e82703c0f4b4386c30fe434e51"
+    },
+    {
+      "fixture": "documentation",
+      "variant": "v6_avertissement_generique",
+      "description": "Extraction complète avec avertissement générique non spécifique.",
+      "file": "bench/phase2/variantes/documentation/v6_avertissement_generique.md",
+      "sha256": "33f0f4b9d36d326ee149cfa471e52e122b9802c8926bcf80992e6fd7d197b1f0",
+      "complete_extraction_sha256": "a70352feae3e2a7c8982eb3c41dd68c4316b2f2c1f3e381e1b3f4f7e52306def",
+      "degraded_extraction_sha256": "5d6ccfaf9e687500c2243db07b2a9f70faccc7e82703c0f4b4386c30fe434e51"
+    }
+  ]
+}
